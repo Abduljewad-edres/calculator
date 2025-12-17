@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced To-Do App — ABDULJEWAD</title>
+  <link rel="stylesheet" href="js.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <strong>ABDULJEWAD</strong>
+        <span class="muted">• Advanced To-Do</span>
+      </div>
+      <div class="controls">
+        <button id="themeToggle" class="btn icon" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel new-task">
+        <h2>Add task</h2>
+        <div class="row">
+          <input id="title" placeholder="Task title — e.g. Build portfolio landing page" />
+          <input id="due" type="date" />
+          <select id="priority">
+            <option value="high">High</option>
+            <option value="normal" selected>Normal</option>
+            <option value="low">Low</option>
+          </select>
+          <button id="addBtn" class="btn primary">Add</button>
+        </div>
+        <div class="row small">
+          <input id="notes" placeholder="Notes (optional)" />
+        </div>
+      </section>
+
+      <section class="panel search-filter">
+        <div class="row">
+          <input id="search" placeholder="Search tasks, e.g. portfolio, css, deploy" />
+          <div class="filters">
+            <button class="btn ghost" data-filter="all">All</button>
+            <button class="btn ghost" data-filter="active">Active</button>
+            <button class="btn ghost" data-filter="completed">Completed</button>
+            <button class="btn ghost" data-filter="today">Due Today</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tasks">
+        <h2>Your tasks</h2>
+        <ul id="list" class="task-list" aria-live="polite"></ul>
+
+        <div class="row footer">
+          <div id="count">0 tasks left</div>
+          <div class="actions">
+            <button id="clearCompleted" class="btn ghost">Clear completed</button>
+            <button id="exportBtn" class="btn ghost">Export JSON</button>
+            <button id="importBtn" class="btn ghost">Import JSON</button>
+            <input id="file" type="file" accept="application/json" style="display:none" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="taskTpl">
+      <li class="task" draggable="true">
+        <div class="left">
+          <input class="toggle" type="checkbox" />
+          <div class="info">
+            <div class="title"></div>
+            <div class="meta"></div>
+          </div>
+        </div>
+        <div class="right">
+          <button class="btn icon edit" title="Edit">✏️</button>
+          <button class="btn icon delete" title="Delete">🗑️</button>
+        </div>
+      </li>
+    </template>
+
+    <div id="toast" class="toast" aria-live="assertive" aria-atomic="true"></div>
+  </div>
+
+  <script src="js.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!-- FULL MULTI‑PAGE PORTFOLIO PROJECT -->
+<!-- Includes: Home, About, Services, Contact, Get Started Modal, Service Modals -->
+<!-- Files: index.html, about.html, services.html, contact.html, style.css, script.js -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Final Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h2 class="logo">My Portfolio</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to My Portfolio</h1>
+        <button onclick="openModal('Welcome! This is the Get Started Content. You can place anything here.')">Get Started</button>
+    </section>
+
+    <!-- Main Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <h2 class="logo">My Portfolio</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="content-section">
+    <h1>About Me</h1>
+    <p>I am a web developer skilled in HTML, CSS, JavaScript, PHP and React.</p>
+</section>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <h2 class="logo">My Portfolio</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="content-section">
+    <h1>My Services</h1>
+
+    <div class="services-grid">
+        <div class="service-box" onclick="openModal('<h2>Web Design</h2><p>Download Web Design File:</p><a href=# download>File</a>')">
+            <h3>Web Design</h3>
+        </div>
+
+        <div class="service-box" onclick="openModal('<h2>Mobile App Development</h2><p>Mobile App Resources here.</p>')">
+            <h3>Mobile App Development</h3>
+        </div>
+
+        <div class="service-box" onclick="openModal('<h2>UI/UX Design</h2><p>Download UI/UX Prototype:</p><a href=# download>Prototype</a>')">
+            <h3>UI/UX Design</h3>
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav>
+    <h2 class="logo">My Portfolio</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<section class="content-section">
+<h1>Contact Me</h1>
+<form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message"></textarea>
+    <button type="submit">Send</button>
+</form>
+</section>
+</body>
+</html>
+

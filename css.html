@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page</title>
+
+<style>
+
+/* ---------- GLOBAL RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f2f2;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar h1 {
+  color: #3498db;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar ul li {
+  list-style: none;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #3498db;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(to bottom right, #3498db, #6dd5fa);
+  color: white;
+  padding: 30px;
+}
+
+.hero h2 {
+  font-size: 50px;
+}
+
+.hero p {
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.hero button {
+  padding: 12px 25px;
+  background: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  color: #3498db;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background: #ecf0f1;
+}
+
+/* ---------- ABOUT SECTION ---------- */
+.about {
+  text-align: center;
+  padding: 50px;
+  background: white;
+}
+
+.about h2 {
+  margin-bottom: 20px;
+}
+
+/* ---------- SERVICES SECTION ---------- */
+.services {
+  padding: 50px;
+}
+
+.services h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #3498db;
+  color: white;
+}
+
+/* Modal background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+/* Modal content box */
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+/* Close button */
+.close {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+/* ---------- MEDIA QUERIES ---------- */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 35px;
+  }
+
+  .service-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .navbar ul {
+    display: none; /* simplify nav for mobile */
+  }
+
+  .service-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<script>
+// Get elements
+const modal = document.getElementById("myModal");
+const closeBtn = document.querySelector(".close");
+const modalTitle = document.getElementById("modal-title");
+const modalBody  = document.getElementById("modal-body");
+
+// Open modal function
+function openModal(title, content) {
+  modalTitle.innerText = title;
+  modalBody.innerText  = content;
+  modal.style.display = "block";
+}
+
+// Close the modal
+closeBtn.onclick = () => modal.style.display = "none";
+window.onclick = (e) => {
+  if (e.target == modal) modal.style.display = "none";
+}
+</script>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h1>MyBrand</h1>
+  <ul>
+    <li><a href="calc.html">Home</a></li>
+    <li><a href="gpt.html">About</a></li>
+    <li><a href="gpt.html">Services</a></li>
+    <li><a href ="form$input.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h2>Build Something Amazing</h2>
+    <p>The best landing page project for learning CSS professionally.</p>
+    <!-- Modal Background -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-body"></p>
+  </div>
+</div>
+<button onclick="openModal('Welcome!', 'This is the content inside the Get Started popup.')">
+  Get Started
+</button>
+
+   
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <h2>About Us</h2>
+  <p>We create modern and responsive designs for your projects.</p>
+</section>
+
+
+<!-- SERVICES -->
+<section class="services">
+  <h2>Our Services</h2>
+
+  <div class="service-container">
+    <div class="card">Web Design</div>
+    <div class="card">Mobile Apps</div>
+    <div class="card">UI/UX Design</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  © 2025 Abduljewad— All Rights Reserved
+</footer>
+
+</body>
+</html>
